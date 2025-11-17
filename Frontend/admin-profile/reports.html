@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Báo cáo & thống kê - LibAdmin</title>
+    <link rel="stylesheet" href="../user-profile/css/style.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">📚</span>
+          <div>
+            <p class="brand-name">LibAdmin</p>
+            <p class="brand-subtitle">Quản trị viên</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <p class="nav-label">Điều hướng</p>
+          <a href="index.html" class="nav-link">Tổng quan</a>
+          <a href="books.html" class="nav-link">Quản lý sách</a>
+          <a href="readers.html" class="nav-link">Quản lý độc giả</a>
+          <a href="borrow.html" class="nav-link">Mượn & trả</a>
+          <a href="accounts.html" class="nav-link">Tài khoản & phân quyền</a>
+          <a href="reports.html" class="nav-link is-active">Báo cáo thống kê</a>
+        </nav>
+        <div class="sidebar-footer">
+          <p>Phiên đăng nhập an toàn</p>
+          <button class="btn btn-outline">Đăng xuất</button>
+        </div>
+      </aside>
+
+      <main class="dashboard">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Báo cáo & thống kê</p>
+            <h1>Tổng quan dữ liệu và cảnh báo chủ động</h1>
+            <p class="lede">
+              Theo dõi hiệu suất kho sách, nhu cầu độc giả và cảnh báo bổ sung sách để luôn chủ động lên kế hoạch học kỳ.
+            </p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary">📥 Tải báo cáo PDF</button>
+            <button class="btn btn-primary">📊 Tạo bảng mới</button>
+          </div>
+        </header>
+
+        <section class="panel" id="overview">
+          <div class="panel-grid">
+            <article class="card">
+              <h3>📊 Thống kê sách</h3>
+              <ul class="stats-list">
+                <li><span>Số sách đang có</span><strong data-report-stat="totalBooks">—</strong></li>
+                <li><span>Sách đang được mượn</span><strong data-report-stat="borrowedBooks">—</strong></li>
+                <li><span>Tỷ lệ trả đúng hạn</span><strong data-report-stat="onTimeRate">—</strong></li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>🧍‍♂️ Thống kê độc giả</h3>
+              <ul class="stats-list">
+                <li><span>Tổng độc giả</span><strong data-report-stat="totalReaders">—</strong></li>
+                <li><span>Số lớp khác nhau</span><strong data-report-stat="readerClasses">—</strong></li>
+                <li><span>Tuổi trung bình</span><strong data-report-stat="averageAge">—</strong></li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>🕒 Lượt mượn trả</h3>
+              <div class="chart-placeholder" data-report-trend>
+                <p>Đang tổng hợp dữ liệu lượt mượn...</p>
+              </div>
+            </article>
+            <article class="card" id="top-books">
+              <h3>📈 Sách mượn nhiều nhất</h3>
+              <ol class="top-list" data-report-top-books>
+                <li>Đang tải danh sách...</li>
+              </ol>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel" id="low-stock">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Kho sách</p>
+              <h2>Sách sắp hết / cần bổ sung</h2>
+            </div>
+            <div class="panel-actions">
+              <button class="btn btn-outline">Xuất Excel</button>
+              <button class="btn btn-primary">Gửi đề xuất</button>
+            </div>
+          </div>
+          <div class="panel-grid">
+            <article class="card">
+              <h3>⚠️ Số lượng thấp</h3>
+              <ul class="warning-list" data-report-low-stock>
+                <li>
+                  <div>
+                    <p>Đang kiểm tra danh sách sách bận mượn...</p>
+                    <small>Thông tin sẽ được đồng bộ ngay</small>
+                  </div>
+                </li>
+              </ul>
+            </article>
+            <article class="card" id="expiring">
+              <h3>⚠️ Sách sắp hết hạn</h3>
+              <div class="chart-placeholder" data-report-expiring>
+                <p>Đang tổng hợp phiếu sắp đến hạn...</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="js/reports.js"></script>
+  </body>
+</html>

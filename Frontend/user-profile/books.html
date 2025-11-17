@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Kho sách sinh viên | Library Management System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="shortcut icon" href="https://i.imgflip.com/7p2ecu.jpg" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="https://i.imgflip.com/7p2ecu.jpg" />
+  <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
+  <script>
+    WebFont.load({ google: { families: ["Zilla Slab:regular", "Hepta Slab:regular"] } });
+  </script>
+</head>
+
+<body class="dashboard-body">
+  <div class="app-shell">
+    <header class="app-nav">
+      <div class="app-nav__inner">
+        <a class="app-brand" href="user.html">
+          <img src="img/hc-vin-nong-nghip-vit-nam.jpg" alt="Thư viện Nông nghiệp" />
+          <div class="app-brand__text">Thư viện Nông nghiệp</div>
+        </a>
+        <div class="app-actions">
+          <a class="btn btn-outline" href="user.html">Bảng điều khiển</a>
+          <button class="btn btn-primary" type="button" data-logout>Đăng xuất</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="app-main__inner">
+        <div class="page-heading">
+          <p class="chip">Kho dữ liệu trực tuyến</p>
+          <h1>Tìm sách và mượn ngay</h1>
+          <p>Lọc theo thể loại, tình trạng để chọn sách phù hợp. Bạn có thể mượn tối đa 5 cuốn cùng lúc.</p>
+        </div>
+
+        <section class="stat-grid">
+          <article class="card">
+            <p class="stat-label">Tổng số sách</p>
+            <div class="stat-value" data-books-stat="total">0</div>
+          </article>
+          <article class="card">
+            <p class="stat-label">Có thể mượn</p>
+            <div class="stat-value" data-books-stat="available">0</div>
+          </article>
+          <article class="card">
+            <p class="stat-label">Đang được mượn</p>
+            <div class="stat-value" data-books-stat="borrowed">0</div>
+          </article>
+        </section>
+
+        <section>
+          <div class="section-header">
+            <div>
+              <h2>Lọc & tìm kiếm</h2>
+              <p>Sử dụng thanh tìm kiếm để lọc theo tên, tác giả hoặc mã sách.</p>
+            </div>
+            <button class="btn btn-outline" type="button" data-refresh>Đồng bộ</button>
+          </div>
+          <div class="card">
+            <div class="filter-bar">
+              <input type="search" placeholder="Tìm theo tên hoặc tác giả" data-filter="search" />
+              <select data-filter="category">
+                <option value="">Thể loại (tất cả)</option>
+              </select>
+              <select data-filter="status">
+                <option value="all">Trạng thái (tất cả)</option>
+                <option value="available">Có sẵn</option>
+                <option value="borrowed">Đang mượn</option>
+                <option value="my">Tôi đang mượn</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-header">
+            <div>
+              <h2>Kết quả</h2>
+              <p data-result-count>0 sách phù hợp bộ lọc.</p>
+            </div>
+          </div>
+          <div class="list-grid" data-book-list></div>
+          <p class="feedback" data-books-feedback hidden></p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="js/books.js"></script>
+</body>
+
+</html>
