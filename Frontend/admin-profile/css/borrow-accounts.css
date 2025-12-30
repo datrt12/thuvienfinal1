@@ -1,0 +1,334 @@
+/* ============================================
+   BORROW & ACCOUNTS CSS
+   ============================================ */
+
+@import './readers.css';
+
+/* ============================================
+   BORROW STYLES
+   ============================================ */
+
+/* Borrow Card */
+#issue-ticket {
+  grid-column: span 2;
+}
+
+#issue-ticket h3 {
+  color: var(--primary-color);
+}
+
+.quick-return-box {
+  margin-bottom: var(--spacing-lg);
+}
+
+.quick-return-box label {
+  font-weight: 500;
+  margin-bottom: var(--spacing-md);
+}
+
+.quick-return-box .input-group {
+  gap: var(--spacing-sm);
+}
+
+.quick-return-box button {
+  flex-shrink: 0;
+  padding: var(--spacing-sm) var(--spacing-lg);
+}
+
+/* Borrow History */
+#history {
+  margin-top: var(--spacing-2xl);
+}
+
+.borrow-row {
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.borrow-row:hover {
+  background-color: rgba(37, 99, 235, 0.05) !important;
+}
+
+.borrow-status {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.borrow-status.active {
+  background-color: rgba(37, 99, 235, 0.1);
+  color: var(--primary-color);
+}
+
+.borrow-status.returned {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--success-color);
+}
+
+.borrow-status.overdue {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--danger-color);
+}
+
+/* Date Styling */
+.borrow-date,
+.due-date {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+.overdue-warning {
+  color: var(--danger-color);
+  font-weight: 600;
+}
+
+/* Quick Return Section */
+.card:has(.quick-return-box) {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(37, 99, 235, 0.02) 100%);
+  border: 1px solid rgba(37, 99, 235, 0.1);
+}
+
+hr {
+  margin: var(--spacing-lg) 0;
+  border: none;
+  border-top: 1px solid var(--border-color);
+}
+
+/* ============================================
+   ACCOUNTS STYLES
+   ============================================ */
+
+/* Span 2 for wider cards */
+.card.span-2 {
+  grid-column: span 2;
+}
+
+/* Account Form Styles */
+#account-form,
+[data-account-form],
+[data-login-test-form] {
+  margin-top: var(--spacing-lg);
+}
+
+/* Role Toggle List */
+.role-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--spacing-lg);
+}
+
+/* Account Table Card */
+#account-table {
+  grid-column: span 2;
+  margin-top: var(--spacing-2xl);
+}
+
+#account-table .table-header {
+  padding: var(--spacing-lg);
+}
+
+#account-table input[type="search"] {
+  min-width: 200px;
+}
+
+/* Table Actions in Account Section */
+[data-account-filter] {
+  min-width: 150px;
+}
+
+/* Danger Zone Styling */
+#danger-zone {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.02) 0%, rgba(239, 68, 68, 0.05) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.1);
+}
+
+#danger-zone h3 {
+  color: var(--danger-color);
+}
+
+.account-warning {
+  background-color: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.account-warning select {
+  width: 100%;
+  margin-bottom: var(--spacing-lg);
+}
+
+.account-warning .form-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  grid-column: auto;
+}
+
+/* Account Stats Styling */
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.stat-card:nth-child(1) {
+  border-left-color: var(--primary-color);
+}
+
+.stat-card:nth-child(2) {
+  border-left-color: var(--secondary-color);
+}
+
+.stat-card:nth-child(3) {
+  border-left-color: var(--warning-color);
+}
+
+.stat-card:nth-child(4) {
+  border-left-color: var(--danger-color);
+}
+
+.stat-meta {
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+  margin-top: var(--spacing-sm);
+  margin-bottom: 0;
+}
+
+/* Panel Actions */
+.panel-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+/* Account Form Feedback */
+[data-account-feedback],
+[data-login-feedback],
+[data-account-danger-feedback],
+[data-account-table-feedback] {
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  display: none;
+  margin: var(--spacing-md) 0;
+}
+
+[data-account-feedback]:not([hidden]),
+[data-login-feedback]:not([hidden]),
+[data-account-danger-feedback]:not([hidden]),
+[data-account-table-feedback]:not([hidden]) {
+  display: block;
+}
+
+[data-account-feedback].success,
+[data-login-feedback].success,
+[data-account-danger-feedback].success,
+[data-account-table-feedback].success {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--success-color);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+[data-account-feedback].error,
+[data-login-feedback].error,
+[data-account-danger-feedback].error,
+[data-account-table-feedback].error {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--danger-color);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+[data-account-feedback].warning,
+[data-login-feedback].warning,
+[data-account-danger-feedback].warning,
+[data-account-table-feedback].warning {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: var(--warning-color);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+[data-account-feedback].info,
+[data-login-feedback].info,
+[data-account-danger-feedback].info,
+[data-account-table-feedback].info {
+  background-color: rgba(37, 99, 235, 0.1);
+  color: var(--primary-color);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+/* Account Table Styles */
+#account-table-body tr {
+  transition: background-color var(--transition-fast);
+}
+
+#account-table-body tr:hover {
+  background-color: rgba(37, 99, 235, 0.05);
+}
+
+/* Role Badge in Table */
+.role-badge {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.role-badge.admin {
+  background-color: rgba(37, 99, 235, 0.1);
+  color: var(--primary-color);
+}
+
+.role-badge.user {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--success-color);
+}
+
+/* Status Badge for Accounts */
+.account-status-badge {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.account-status-badge.active {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--success-color);
+}
+
+.account-status-badge.disabled {
+  background-color: rgba(107, 114, 128, 0.1);
+  color: var(--muted-color);
+}
+
+/* Responsive for Accounts */
+@media (max-width: 768px) {
+  #issue-ticket {
+    grid-column: span 1;
+  }
+  
+  .card.span-2 {
+    grid-column: span 1;
+  }
+  
+  .account-warning .form-actions {
+    flex-direction: column;
+  }
+  
+  .account-warning button {
+    width: 100%;
+  }
+  
+  #account-table input[type="search"],
+  [data-account-filter] {
+    width: 100%;
+    min-width: auto;
+  }
+}

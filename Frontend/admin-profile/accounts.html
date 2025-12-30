@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tài khoản & phân quyền - LibAdmin</title>
-    <link rel="stylesheet" href="../user-profile/css/style.css" />
-    <link rel="stylesheet" href="css/style.css" />
+    
+    <link rel="stylesheet" href="css/borrow-accounts.css" />
   </head>
   <body>
     <div class="app-shell">
@@ -105,24 +105,6 @@
                 <p class="form-feedback" data-account-feedback hidden></p>
               </form>
             </article>
-            <article class="card">
-              <h3>🔐 Kiểm tra đăng nhập</h3>
-              <form class="form-grid" data-login-test-form novalidate>
-                <label>
-                  Tên đăng nhập
-                  <input type="text" name="username" placeholder="thu-thu.trang" required />
-                </label>
-                <label>
-                  Mật khẩu
-                  <input type="password" name="password" placeholder="Mật khẩu" required />
-                </label>
-                <div class="form-actions span-2">
-                  <button class="btn btn-outline" type="reset">Hủy</button>
-                  <button class="btn btn-secondary" type="submit">Xác thực</button>
-                </div>
-                <p class="form-feedback" data-login-feedback hidden></p>
-              </form>
-            </article>
           </div>
 
           <div class="panel-grid" id="roles">
@@ -181,11 +163,16 @@
             <header class="table-header">
               <h3>📋 Danh sách tài khoản</h3>
               <div class="table-actions">
-                <input type="search" placeholder="Tìm tài khoản" data-account-filter="search" />
+                <input type="search" placeholder="Tìm theo tên hoặc email..." data-account-search />
                 <select data-account-filter="role">
                   <option value="">Tất cả vai trò</option>
                   <option value="admin">Admin</option>
                   <option value="user">Thủ thư / Người dùng</option>
+                </select>
+                <select data-account-filter="status">
+                  <option value="">Tất cả trạng thái</option>
+                  <option value="active">Hoạt động</option>
+                  <option value="inactive">Không hoạt động</option>
                 </select>
                 <button class="btn btn-outline" type="button" data-account-export>Xuất file</button>
               </div>
@@ -211,6 +198,6 @@
         </section>
       </main>
     </div>
-    <script type="module" src="js/accounts.js"></script>
+    <script type="module" src="js/accounts-new.js"></script>
   </body>
 </html>

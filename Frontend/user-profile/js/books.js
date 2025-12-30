@@ -73,18 +73,29 @@ async function syncBooks() {
   showFeedback('Đang tải dữ liệu kho sách...', 'info');
   toggleRefresh(true);
   try {
-    const [books, borrows] = await Promise.all([
+    const [booksResponse, borrowsResponse] = await Promise.all([
       apiRequest('/books', { auth: false }),
       apiRequest('/borrows', { auth: false })
     ]);
-    state.books = Array.isArray(books) ? books : [];
-    state.borrows = Array.isArray(borrows) ? borrows : [];
+    
+    // Handle both array and object response formats
+    state.books = Array.isArray(booksResponse) 
+      ? booksResponse 
+      : (booksResponse?.data || booksResponse?.books || booksResponse || []);
+    
+    state.borrows = Array.isArray(borrowsResponse) 
+      ? borrowsResponse 
+      : (borrowsResponse?.data || borrowsResponse?.borrows || borrowsResponse || []);
+    
+    console.log('Loaded books:', state.books.length);
+    console.log('Loaded borrows:', state.borrows.length);
+    
     updateStats();
-    syncCategoryOptions();
+    await syncCategoryOptions();
     applyFilters();
     showFeedback('Đã cập nhật kho sách', 'success');
   } catch (err) {
-    console.error(err);
+    console.error('Error loading books:', err);
     showFeedback(getErrorMessage(err, 'Không thể tải dữ liệu kho sách'), 'error');
   } finally {
     toggleRefresh(false);
@@ -100,21 +111,41 @@ function updateStats() {
   setText(els.stats.borrowed, borrowed);
 }
 
-function syncCategoryOptions() {
+async function syncCategoryOptions() {
   if (!els.filters.category) return;
-  const current = els.filters.category.value;
-  const categories = Array.from(new Set(state.books.map((book) => book.category).filter(Boolean))).sort((a, b) =>
-    a.localeCompare(b)
-  );
-  els.filters.category.innerHTML = '<option value="">Thể loại (tất cả)</option>';
-  categories.forEach((category) => {
-    const option = document.createElement('option');
-    option.value = category;
-    option.textContent = category;
-    els.filters.category.appendChild(option);
-  });
-  if (categories.includes(current)) {
-    els.filters.category.value = current;
+  
+  try {
+    // Fetch categories từ API
+    const categoriesResponse = await apiRequest('/books/filter/categories', { auth: false });
+    const categories = Array.isArray(categoriesResponse) ? categoriesResponse : categoriesResponse?.data || [];
+    
+    // Populate datalist
+    const datalist = document.getElementById('category-list');
+    if (datalist) {
+      datalist.innerHTML = '';
+      categories.forEach(cat => {
+        if (cat) {
+          const option = document.createElement('option');
+          option.value = cat;
+          datalist.appendChild(option);
+        }
+      });
+    }
+  } catch (err) {
+    console.warn('Lỗi tải categories:', err);
+    // Fallback: tạo từ state.books
+    const categories = Array.from(new Set(state.books.map((book) => book.chuDe).filter(Boolean))).sort((a, b) =>
+      a.localeCompare(b)
+    );
+    const datalist = document.getElementById('category-list');
+    if (datalist) {
+      datalist.innerHTML = '';
+      categories.forEach(cat => {
+        const option = document.createElement('option');
+        option.value = cat;
+        datalist.appendChild(option);
+      });
+    }
   }
 }
 
@@ -123,9 +154,9 @@ function applyFilters() {
   const category = state.filters.category || '';
   const status = state.filters.status || 'all';
   state.filtered = state.books.filter((book) => {
-    const haystack = `${book.title || ''} ${book.author || ''} ${book.bookID || ''}`.toLowerCase();
+    const haystack = `${book.nhanDe || ''} ${book.tacGia || ''} ${book.maTaiLieu || ''}`.toLowerCase();
     if (query && !haystack.includes(query)) return false;
-    if (category && book.category !== category) return false;
+    if (category && book.chuDe !== category) return false;
     const borrowMeta = getBorrowMeta(book);
     if (status === 'available' && !borrowMeta.isAvailable) return false;
     if (status === 'borrowed' && borrowMeta.isAvailable) return false;
@@ -147,12 +178,17 @@ function renderBooks() {
         const controls = renderControls(book, borrowMeta);
         return `
           <article class="book-card">
-            <div class="chip">${escapeHtml(book.category || 'Chưa phân loại')}</div>
-            <h3>${escapeHtml(book.title)}</h3>
-            <p class="meta-line">Mã: <strong>${escapeHtml(book.bookID)}</strong></p>
-            <p class="meta-line">Tác giả: ${escapeHtml(book.author || '—')}</p>
-            <p class="meta-line">Năm: ${book.year || '—'}</p>
-            <p class="meta-line">${escapeHtml(book.description || 'Chưa có mô tả')}</p>
+            <div class="chip">${escapeHtml(book.chuDe || 'Chưa phân loại')}</div>
+            ${book.hinhAnh ? `<img src="${escapeHtml(book.hinhAnh)}" alt="Ảnh sách" style="max-width: 100%; height: auto; max-height: 180px; border-radius: 4px; margin-bottom: 0.5rem; object-fit: cover;">` : ''}
+            <h3>${escapeHtml(book.nhanDe)}</h3>
+            <p class="meta-line">Mã: <strong>${escapeHtml(book.maTaiLieu)}</strong></p>
+            <p class="meta-line">Tác giả: ${escapeHtml(book.tacGia || '—')}</p>
+            <p class="meta-line">Nhà xuất bản: ${escapeHtml(book.noiXuatBan || '—')}</p>
+            <p class="meta-line">Năm: ${book.namXuatBan || '—'}</p>
+            <p class="meta-line">Định dạng: ${escapeHtml(book.dinhDang || 'Sách')}</p>
+            <p class="meta-line">Ngôn ngữ: ${escapeHtml(book.ngonNgu || 'Tiếng Việt')}</p>
+            <p class="meta-line">Số lượng: <strong>${book.quantity || 0} cuốn</strong></p>
+            <p class="meta-line">${escapeHtml(book.moTa || 'Chưa có mô tả')}</p>
             ${statusMarkup}
             <div class="card-actions">${controls}</div>
           </article>
@@ -202,22 +238,71 @@ async function borrowBook(bookId, button) {
     showFeedback('Bạn chỉ có thể mượn tối đa 5 sách cùng lúc.', 'error');
     return;
   }
-  button.disabled = true;
-  showFeedback('Đang tạo phiếu mượn...', 'info');
-  try {
-    await apiRequest('/borrows', {
-      method: 'POST',
-      body: {
-        bookId,
-        userId: state.session?.payload?.id
-      }
-    });
-    await syncBooks();
-  } catch (err) {
-    showFeedback(getErrorMessage(err, 'Không thể mượn sách'), 'error');
-  } finally {
-    button.disabled = false;
+
+  // Show modal
+  const modal = document.getElementById('borrow-modal');
+  const bookNameEl = document.getElementById('borrow-book-name');
+  const dueDateInput = document.getElementById('borrow-due-date');
+  const confirmBtn = document.getElementById('borrow-confirm');
+  const cancelBtn = document.getElementById('borrow-cancel');
+
+  // Set default due date (14 days from now)
+  const today = new Date();
+  const dueDate = new Date(today);
+  dueDate.setDate(dueDate.getDate() + 14);
+  dueDateInput.value = dueDate.toISOString().split('T')[0];
+
+  // Set book name
+  const book = state.books.find(b => b._id === bookId);
+  if (bookNameEl) {
+    bookNameEl.textContent = `Sách: ${book?.title || 'Không xác định'}`;
   }
+
+  // Show modal
+  if (modal) {
+    modal.style.display = 'flex';
+  }
+
+  // Handle confirm
+  const handleConfirm = async () => {
+    const selectedDueDate = dueDateInput.value;
+    if (!selectedDueDate) {
+      showFeedback('Vui lòng chọn ngày hạn trả', 'error');
+      return;
+    }
+
+    button.disabled = true;
+    showFeedback('Đang tạo phiếu mượn...', 'info');
+
+    try {
+      await apiRequest('/borrows', {
+        method: 'POST',
+        body: {
+          bookId,
+          userId: state.session?.payload?.id,
+          dueDate: selectedDueDate
+        }
+      });
+      showFeedback('Mượn sách thành công!', 'success');
+      if (modal) modal.style.display = 'none';
+      await syncBooks();
+    } catch (err) {
+      showFeedback(getErrorMessage(err, 'Không thể mượn sách'), 'error');
+    } finally {
+      button.disabled = false;
+      confirmBtn.removeEventListener('click', handleConfirm);
+      cancelBtn.removeEventListener('click', handleCancel);
+    }
+  };
+
+  const handleCancel = () => {
+    if (modal) modal.style.display = 'none';
+    confirmBtn.removeEventListener('click', handleConfirm);
+    cancelBtn.removeEventListener('click', handleCancel);
+  };
+
+  confirmBtn.addEventListener('click', handleConfirm);
+  cancelBtn.addEventListener('click', handleCancel);
 }
 
 async function returnBook(borrowId, button) {

@@ -68,9 +68,18 @@ async function syncDashboard() {
 
     state.userRecord = Array.isArray(users)
       ? users.find((item) => normalizeId(item?._id) === normalizeId(state.session?.payload?.id))
-      : null;
+      : users?.data?.find((item) => normalizeId(item?._id) === normalizeId(state.session?.payload?.id)) || null;
 
-    const students = studentPayload?.students || [];
+    // Handle both old and new API response formats
+    let students = [];
+    if (Array.isArray(studentPayload)) {
+      students = studentPayload;
+    } else if (studentPayload?.students) {
+      students = studentPayload.students;
+    } else if (studentPayload?.data) {
+      students = Array.isArray(studentPayload.data) ? studentPayload.data : [];
+    }
+    
     const username = state.userRecord?.username;
     state.studentRecord = students.find((student) => student?.rollNumber === username) || null;
     state.borrows = Array.isArray(borrows) ? borrows : [];
@@ -120,7 +129,8 @@ function renderBorrowTable() {
   toggleEmptyState(false);
   els.borrow.tableBody.innerHTML = records
     .map((borrow) => {
-      const book = getBook(borrow.bookId);
+      // API populates bookId as full book object, use it directly
+      const book = typeof borrow.bookId === 'object' ? borrow.bookId : getBook(borrow.bookId);
       const isReturned = Boolean(borrow.returnDate);
       const statusVariant = isReturned ? 'success' : 'warning';
       const statusLabel = isReturned ? 'Đã trả' : 'Đang mượn';
@@ -129,9 +139,10 @@ function renderBorrowTable() {
         : `<button type="button" class="btn btn-outline" data-action="return" data-borrow-id="${borrow._id}">Trả sách</button>`;
       return `
         <tr>
-          <td>${escapeHtml(book?.title || 'Không xác định')}</td>
-          <td>${escapeHtml(book?.bookID || '—')}</td>
+          <td>${escapeHtml(book?.nhanDe || 'Không xác định')}</td>
+          <td>${escapeHtml(book?.maTaiLieu || '—')}</td>
           <td>${formatDate(borrow.borrowDate)}</td>
+          <td>${escapeHtml(borrow.dueDate ? formatDate(borrow.dueDate) : '—')}</td>
           <td><span class="status-pill" data-variant="${statusVariant}">${statusLabel}</span></td>
           <td>${actionBtn}</td>
         </tr>
@@ -165,7 +176,11 @@ async function returnBook(borrowId, button) {
 function getUserBorrows() {
   const myId = normalizeId(state.session?.payload?.id);
   if (!myId) return [];
-  return state.borrows.filter((borrow) => normalizeId(borrow?.userId) === myId);
+  return state.borrows.filter((borrow) => {
+    // userId can be object (populated) or string (just ID)
+    const userId = typeof borrow?.userId === 'object' ? borrow?.userId?._id : borrow?.userId;
+    return normalizeId(userId) === myId;
+  });
 }
 
 function getBook(bookRef) {

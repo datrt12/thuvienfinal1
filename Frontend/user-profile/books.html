@@ -66,9 +66,8 @@
           <div class="card">
             <div class="filter-bar">
               <input type="search" placeholder="Tìm theo tên hoặc tác giả" data-filter="search" />
-              <select data-filter="category">
-                <option value="">Thể loại (tất cả)</option>
-              </select>
+              <input type="text" list="category-list" placeholder="Tất cả thể loại" data-filter="category" />
+              <datalist id="category-list"></datalist>
               <select data-filter="status">
                 <option value="all">Trạng thái (tất cả)</option>
                 <option value="available">Có sẵn</option>
@@ -93,6 +92,22 @@
     </main>
   </div>
   <script type="module" src="js/books.js"></script>
+
+  <!-- Borrow Modal -->
+  <div id="borrow-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+    <div style="background: white; padding: 2rem; border-radius: 8px; width: 90%; max-width: 400px;">
+      <h2 style="margin-top: 0;">Mượn sách</h2>
+      <p style="color: #666; margin: 1rem 0;" id="borrow-book-name"></p>
+      <label style="display: block; margin-bottom: 1rem;">
+        <span style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Hạn trả (14 ngày)</span>
+        <input type="date" id="borrow-due-date" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;">
+      </label>
+      <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+        <button id="borrow-cancel" class="btn btn-outline">Hủy</button>
+        <button id="borrow-confirm" class="btn btn-primary">Xác nhận</button>
+      </div>
+    </div>
+  </div>
 </body>
 
 </html>
