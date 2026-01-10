@@ -5,7 +5,7 @@ import jwt from 'jsonwebtoken';
 /* 📝 Đăng ký tài khoản - POST /api/users/register */
 export const registerUser = async (request, reply) => {
   try {
-    const { username, password, role } = request.body;
+    const { username, password, role = 'user', email, fullName, studentId } = request.body;
     const exist = await User.findOne({ username });
     if (exist) return reply.code(400).send({ message: 'Tên đăng nhập đã tồn tại' });
 
@@ -14,9 +14,18 @@ export const registerUser = async (request, reply) => {
     if (!NO_HASH) {
       storedPassword = await bcrypt.hash(password, 10);
     }
-    const user = new User({ username, password: storedPassword, role });
+    const user = new User({ username, password: storedPassword, role, email, fullName, studentId });
     await user.save();
-    return reply.code(201).send({ message: 'Đăng ký thành công' });
+    return reply.code(201).send({ 
+      message: 'Đăng ký thành công',
+      user: {
+        id: user._id,
+        username: user.username,
+        email: user.email,
+        fullName: user.fullName,
+        role: user.role
+      }
+    });
   } catch (err) {
     return reply.code(500).send({ message: err.message });
   }

@@ -1,113 +1,230 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
-  <meta charset="utf-8" />
-  <title>Kho sách sinh viên | Library Management System</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho sách | Thư viện Nông nghiệp</title>
+  <meta name="description" content="Tìm kiếm và khám phá kho sách khổng lồ của thư viện" />
+  
+  <link rel="icon" type="image/x-icon" href="img/hc-vin-nong-nghip-vit-nam.jpg" />
+  <link rel="stylesheet" href="css/books.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/dashboard.css" />
-  <link rel="shortcut icon" href="https://i.imgflip.com/7p2ecu.jpg" type="image/x-icon" />
-  <link rel="apple-touch-icon" href="https://i.imgflip.com/7p2ecu.jpg" />
-  <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
-  <script>
-    WebFont.load({ google: { families: ["Zilla Slab:regular", "Hepta Slab:regular"] } });
-  </script>
 </head>
-
-<body class="dashboard-body">
-  <div class="app-shell">
-    <header class="app-nav">
-      <div class="app-nav__inner">
-        <a class="app-brand" href="user.html">
-          <img src="img/hc-vin-nong-nghip-vit-nam.jpg" alt="Thư viện Nông nghiệp" />
-          <div class="app-brand__text">Thư viện Nông nghiệp</div>
-        </a>
-        <div class="app-actions">
-          <a class="btn btn-outline" href="user.html">Bảng điều khiển</a>
-          <button class="btn btn-primary" type="button" data-logout>Đăng xuất</button>
-        </div>
+<body>
+  <!-- Navigation -->
+  <header class="app-nav">
+    <div class="app-nav__inner">
+      <a class="app-brand" href="index.html">
+        <img src="img/hc-vin-nong-nghip-vit-nam.jpg" alt="Thư viện Nông nghiệp" />
+        <div class="app-brand__text">Thư viện Nông nghiệp</div>
+      </a>
+      <div class="app-actions">
+        <a class="btn btn-outline" href="user.html">Bảng điều khiển</a>
+        <button class="btn btn-primary" type="button" data-logout>Đăng xuất</button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main class="app-main">
-      <div class="app-main__inner">
-        <div class="page-heading">
+  <!-- Main Content -->
+  <main class="app-main">
+    <div class="app-main__inner">
+      <!-- Page Header -->
+      <div class="page-heading">
+        <div class="page-heading__content">
           <p class="chip">Kho dữ liệu trực tuyến</p>
           <h1>Tìm sách và mượn ngay</h1>
           <p>Lọc theo thể loại, tình trạng để chọn sách phù hợp. Bạn có thể mượn tối đa 5 cuốn cùng lúc.</p>
         </div>
+        <div class="page-heading__actions">
+          <button class="btn btn-primary" data-action="borrow-selected">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            Mượn sách đã chọn
+          </button>
+        </div>
+      </div>
 
-        <section class="stat-grid">
-          <article class="card">
+      <!-- Stats Section -->
+      <section class="stats-section">
+        <div class="stats-grid">
+          <article class="stat-card">
             <p class="stat-label">Tổng số sách</p>
             <div class="stat-value" data-books-stat="total">0</div>
           </article>
-          <article class="card">
+          <article class="stat-card">
             <p class="stat-label">Có thể mượn</p>
             <div class="stat-value" data-books-stat="available">0</div>
           </article>
-          <article class="card">
-            <p class="stat-label">Đang được mượn</p>
+          <article class="stat-card">
+            <p class="stat-label">Đang mượn</p>
             <div class="stat-value" data-books-stat="borrowed">0</div>
           </article>
-        </section>
+          <article class="stat-card">
+            <p class="stat-label">Đã chọn</p>
+            <div class="stat-value" data-books-stat="selected">0</div>
+          </article>
+        </div>
+      </section>
 
-        <section>
-          <div class="section-header">
-            <div>
-              <h2>Lọc & tìm kiếm</h2>
-              <p>Sử dụng thanh tìm kiếm để lọc theo tên, tác giả hoặc mã sách.</p>
+      <!-- Search and Filters -->
+      <section class="search-section">
+        <div class="search-container">
+          <div class="search-box">
+            <div class="search-input-group">
+              <div class="search-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.35-4.35"></path>
+                </svg>
+              </div>
+              <input 
+                type="text" 
+                class="search-input" 
+                placeholder="Tìm theo tên sách, tác giả, mã ISBN..." 
+                data-book-search
+              />
+              <button class="search-btn" data-action="search">
+                Tìm kiếm
+              </button>
             </div>
-            <button class="btn btn-outline" type="button" data-refresh>Đồng bộ</button>
           </div>
-          <div class="card">
-            <div class="filter-bar">
-              <input type="search" placeholder="Tìm theo tên hoặc tác giả" data-filter="search" />
-              <input type="text" list="category-list" placeholder="Tất cả thể loại" data-filter="category" />
-              <datalist id="category-list"></datalist>
-              <select data-filter="status">
-                <option value="all">Trạng thái (tất cả)</option>
-                <option value="available">Có sẵn</option>
-                <option value="borrowed">Đang mượn</option>
-                <option value="my">Tôi đang mượn</option>
+          
+          <div class="filters-container">
+            <div class="filter-group">
+              <label class="filter-label">Chủ đề</label>
+              <select class="filter-select" data-book-filter="chuDe">
+                <option value="">Tất cả chủ đề</option>
               </select>
             </div>
-          </div>
-        </section>
-
-        <section>
-          <div class="section-header">
-            <div>
-              <h2>Kết quả</h2>
-              <p data-result-count>0 sách phù hợp bộ lọc.</p>
+            
+            <div class="filter-group">
+              <label class="filter-label">Vị trí kệ</label>
+              <select class="filter-select" data-book-filter="location">
+                <option value="">Tất cả vị trí</option>
+              </select>
             </div>
+            
+            <div class="filter-group">
+              <label class="filter-label">Tình trạng</label>
+              <select class="filter-select" data-book-filter="status">
+                <option value="">Tất cả tình trạng</option>
+                <option value="available">Có sẵn</option>
+                <option value="borrowed">Đang mượn</option>
+              </select>
+            </div>
+            
+            <div class="filter-group">
+              <label class="filter-label">Sắp xếp</label>
+              <select class="filter-select" data-book-sort>
+                <option value="createdAt,-1">Mới nhất</option>
+                <option value="nhanDe,1">Tên A-Z</option>
+                <option value="nhanDe,-1">Tên Z-A</option>
+                <option value="tacGia,1">Tác giả A-Z</option>
+                <option value="namXuatBan,-1">Năm xuất bản</option>
+              </select>
+            </div>
+            
+            <button class="btn btn-outline" data-action="clear-filters">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              Xóa bộ lọc
+            </button>
           </div>
-          <div class="list-grid" data-book-list></div>
-          <p class="feedback" data-books-feedback hidden></p>
-        </section>
-      </div>
-    </main>
-  </div>
-  <script type="module" src="js/books.js"></script>
+        </div>
+      </section>
 
-  <!-- Borrow Modal -->
-  <div id="borrow-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
-    <div style="background: white; padding: 2rem; border-radius: 8px; width: 90%; max-width: 400px;">
-      <h2 style="margin-top: 0;">Mượn sách</h2>
-      <p style="color: #666; margin: 1rem 0;" id="borrow-book-name"></p>
-      <label style="display: block; margin-bottom: 1rem;">
-        <span style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Hạn trả (14 ngày)</span>
-        <input type="date" id="borrow-due-date" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;">
-      </label>
-      <div style="display: flex; gap: 1rem; justify-content: flex-end;">
-        <button id="borrow-cancel" class="btn btn-outline">Hủy</button>
-        <button id="borrow-confirm" class="btn btn-primary">Xác nhận</button>
+      <!-- Books Grid -->
+      <section class="books-section">
+        <div class="section-header">
+          <h2 class="section-title">Danh sách sách</h2>
+          <div class="view-toggle">
+            <button class="view-btn active" data-view="grid" title="Lưới">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </button>
+            <button class="view-btn" data-view="list" title="Danh sách">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading-state" id="loading" style="display: none;">
+          <div class="loading-spinner"></div>
+          <p>Đang tải danh sách sách...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty" style="display: none;">
+          <div class="empty-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+          </div>
+          <h3>Không tìm thấy sách</h3>
+          <p>Thử thay đổi điều kiện tìm kiếm hoặc bộ lọc để có kết quả tốt hơn.</p>
+        </div>
+
+        <!-- Books Grid View -->
+        <div class="books-grid" id="books-grid" data-view-container="grid">
+          <!-- Books will be dynamically loaded here -->
+        </div>
+
+        <!-- Books List View -->
+        <div class="books-list" id="books-list" data-view-container="list" style="display: none;">
+          <!-- Books will be dynamically loaded here -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination">
+          <!-- Pagination will be dynamically generated -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Book Detail Modal -->
+  <div class="modal" id="book-modal" style="display: none;">
+    <div class="modal-overlay" data-action="close-modal"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Chi tiết sách</h3>
+        <button class="modal-close" data-action="close-modal">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="book-details">
+        <!-- Book details will be loaded here -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-action="close-modal">Đóng</button>
+        <button class="btn btn-primary" data-action="borrow-book">Mượn sách</button>
       </div>
     </div>
   </div>
-</body>
 
+  <!-- Scripts -->
+  <script src="js/books.js"></script>
+</body>
 </html>

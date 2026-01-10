@@ -33,9 +33,8 @@ export const getAllBooks = async (request, reply) => {
 		const books = await Book.find(query).sort(sortObj);
 		
 		return reply.send({
-			success: true,
-			total: books.length,
-			data: books
+			data: books,
+			total: books.length
 		});
 	} catch (error) {
 		return reply.code(500).send({ 
